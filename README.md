@@ -58,6 +58,14 @@
 
 ## 界面截图
 
+### 动态演示
+
+| 眼球追随操（8 字路线 · 60 FPS） | 踝泵节律操（左右脚交替） |
+| :---: | :---: |
+| <img src="https://cdn.jsdelivr.net/gh/untilpps666/reminder-app@main/docs/screenshots/demo-eye.gif" width="470"> | <img src="https://cdn.jsdelivr.net/gh/untilpps666/reminder-app@main/docs/screenshots/demo-ankle.gif" width="240"> |
+
+### 静态界面
+
 | 踝泵节律操 | 提肛训练 |
 | :---: | :---: |
 | <img src="https://cdn.jsdelivr.net/gh/untilpps666/reminder-app@main/docs/screenshots/02-ankle.png" width="360"> | <img src="https://cdn.jsdelivr.net/gh/untilpps666/reminder-app@main/docs/screenshots/03-kegel.png" width="330"> |
