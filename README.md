@@ -91,6 +91,10 @@
 - 提醒弹窗置顶显示、渐变发光边框，**5 分钟贪睡**，忙起来也不至于被硬打断
 - 主界面顶部有今日概览：一共几条、待提醒几条、下一次提醒还剩多久
 
+<p align="center">
+  <img src="https://cdn.jsdelivr.net/gh/untilpps666/desk-rescue@main/docs/screenshots/shot-water.png" width="420" alt="喝水提醒">
+</p>
+
 ## 顺手把待办也管了
 
 本来是为了「提醒喝水起身」而写，后来发现它也是个还不错的待办提醒：
@@ -110,6 +114,10 @@
 | 眼球追随操 | 到点提醒弹窗 |
 | :---: | :---: |
 | <img src="https://cdn.jsdelivr.net/gh/untilpps666/desk-rescue@main/docs/screenshots/04-eye.png" width="520"> | <img src="https://cdn.jsdelivr.net/gh/untilpps666/desk-rescue@main/docs/screenshots/05-reminder.png" width="300"> |
+
+| 喝水提醒 | 提肛训练（准备开始） |
+| :---: | :---: |
+| <img src="https://cdn.jsdelivr.net/gh/untilpps666/desk-rescue@main/docs/screenshots/shot-water.png" width="420"> | <img src="https://cdn.jsdelivr.net/gh/untilpps666/desk-rescue@main/docs/screenshots/image.png" width="330"> |
 
 ## 快速开始
 
