@@ -1,6 +1,7 @@
-# 重要事项提醒系统
+# 办公族 · 久坐族 · 用眼族 救星
 
-> 一个纯 Python + tkinter 写的 Windows 桌面提醒工具：重要事项提醒 + 喝水 / 久坐提醒 + 工位微运动（踝泵节律操、提肛训练、眼球追随操）。
+> 久坐 8 小时的自我拯救：每到点提醒你喝水、起身，再带着做 1~5 分钟的**踝泵 / 提肛 / 眼球操**。
+> 纯 Python + tkinter，装完就忘，托盘常驻，不联网、不上传任何数据。
 
 <p align="center">
   <img src="https://cdn.jsdelivr.net/gh/untilpps666/reminder-app@main/docs/screenshots/01-main.png" width="860" alt="主界面">
@@ -9,7 +10,7 @@
 <p align="center">
   <img alt="platform" src="https://img.shields.io/badge/platform-Windows%2010%2F11-0078d4?logo=windows">
   <img alt="python" src="https://img.shields.io/badge/python-3.9%2B-3776ab?logo=python&logoColor=white">
-  <img alt="tkinter" src="https://img.shields.io/badge/UI-tkinter-2f7cf6">
+  <img alt="for" src="https://img.shields.io/badge/for-%E4%B9%85%E5%9D%90%20%C2%B7%20%E7%94%A8%E7%9C%BC%20%C2%B7%20%E5%8A%9E%E5%85%AC%E6%97%8F-2fa76b">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-2fa76b">
 </p>
 
@@ -19,52 +20,85 @@
 
 ---
 
-## 这是什么
+## 久坐，正在悄悄消耗你
 
-长时间坐在工位上，很容易同时出现几个问题：**事情忘记做、水忘记喝、眼睛发涩、下肢血液循环变差**。
+一天坐 8 小时，身体会同时出现几种变化：小腿不收缩、静脉回流变慢，眼睛长时间盯着一个距离，盆底和核心一直松着，水也忘了喝。
 
-这个工具把「提醒」和「工位就能做的微运动」放在同一个常驻托盘的小程序里：
+这些问题都不致命，但很真实——**下午腿脚发胀、脚踝一圈勒痕、眼睛干涩发胀、看完远处要缓一会儿**。
 
-- 重要事项到点弹窗提醒，忘了可以贪睡 5 分钟
-- 定时提醒喝水、起身活动
-- 三个跟着屏幕做的微运动：踝泵节律操、提肛训练、眼球追随操
-- 全程键盘鼠标操作，不需要联网、不上传任何数据
+它们也不需要去健身房解决。医学和运动康复里早就有对应的「小动作」，只是没人提醒你、也没人帮你数节拍。
 
-## 功能
+这个程序就是干这个的：
 
-### 提醒管理
+| 你身上的问题 | 常见原因 | 本工具的解法 |
+| --- | --- | --- |
+| 下午腿脚发胀、脚踝水肿、久坐后站起发麻 | 小腿肌肉不收缩，静脉血回流变慢 | 🦶 **踝泵节律操**（勾脚—绷脚，像泵一样把血推回去） |
+| 久坐导致盆底肌、核心长期松弛 | 盆底肌一直不发力 | 🧘 **提肛训练**（收紧—放松，带呼吸节奏） |
+| 眼睛干涩发胀、看远要缓一下 | 睫状肌与眼外肌长时间固定在一个距离 | 👀 **眼球追随操**（头不动，只让眼睛追光点） |
+| 一坐一下午，忘了喝水、忘了起身 | 注意力被工作占满 | 💧 喝水提醒 + 🚶 起身活动提醒 |
+
+> ⚠️ 以上是常见的久坐健康常识与公开的运动建议，用于日常放松与习惯养成，**不能替代医疗诊断**。有明确疾病（腰椎、眼底、盆底功能障碍等）请先遵医嘱。
+
+## 三个 1~5 分钟就能做完的微运动
+
+都是**坐在工位上、不用换衣服、不用器械**就能做的，跟着屏幕上的节奏做就行。
+
+### 🦶 踝泵节律操
+
+屏幕左右两条轨道，节拍条从上往下落，**落到横线时对应的那只脚做一次「勾脚 → 绷脚」**。
+
+- 节奏三种：左右交替 / 双脚同步 / 三种节奏自动轮换
+- 速度可自动变速（60→108→60 BPM 循环）或手动固定
+- 时长 1 / 2 / 3 / 4 分钟起步，顶部有整体进度条，练完自动结束
+- 坐办公室最隐蔽：桌下动脚，看不出来
+
+<p align="center">
+  <img src="https://cdn.jsdelivr.net/gh/untilpps666/reminder-app@main/docs/screenshots/demo-ankle.gif" width="300" alt="踝泵节律操">
+</p>
+
+### 🧘 提肛训练
+
+竖向蓄力条 + 大号倒计时：**收紧 3 秒 → 放松 3 秒**，10 次一组，组间休息 30 秒。
+
+- 三档方案：基础（3 秒）/ 标准（5 秒）/ 耐力（8 秒）
+- 屏幕上直接写清「收紧 = 像憋住尿意那样向上提」，不用查资料
+- 全程自然呼吸，不憋气
+
+<p align="center">
+  <img src="https://cdn.jsdelivr.net/gh/untilpps666/reminder-app@main/docs/screenshots/03-kegel.png" width="330" alt="提肛训练">
+</p>
+
+### 👀 眼球追随操
+
+**铺满整块屏幕**，一个光点在深色护眼底色上缓慢移动，头不动，只用眼睛跟。
+
+- **8 条路线**：十字 / 对角 X / 圆圈 / 8 字 / 方形 / 横扫 / 竖扫 / 螺旋，也可选「混合路线」自动轮换
+- 60 FPS 平滑动画 + 彗星拖尾，眼球运动范围覆盖整屏，效果比盯着小窗口好得多
+- 速度慢 / 中 / 快，时长 1~10 分钟，两种底色（深色护眼 / 柔和浅色）
+- 底部固定提示：头不动，只转动眼睛跟随光点（不适请停止）
+
+<p align="center">
+  <img src="https://cdn.jsdelivr.net/gh/untilpps666/reminder-app@main/docs/screenshots/demo-eye.gif" width="620" alt="眼球追随操">
+</p>
+
+## 不让你忘记喝水与起身
+
+- **喝水提醒**：按间隔（如每 45 分钟）提醒，只在设定的工作时段内打扰你，午休和下班后不响
+- **起身活动提醒**：每 90 分钟提醒一次站起来走两步
+- 提醒弹窗置顶显示、渐变发光边框，**5 分钟贪睡**，忙起来也不至于被硬打断
+- 主界面顶部有今日概览：一共几条、待提醒几条、下一次提醒还剩多久
+
+## 顺手把待办也管了
+
+本来是为了「提醒喝水起身」而写，后来发现它也是个还不错的待办提醒：
 
 - 一次性 / 每天 / 每周 / 每月 / 间隔重复
-- 每条提醒可单独设置「提前 N 分钟」提醒
-- 列表按时间倒序排列，待提醒 / 已提醒状态一眼可见
-- 弹窗提醒：置顶显示、渐变发光边框、5 分钟贪睡
-- 喝水提醒、活动提醒：间隔与生效时间段可配置，只在工作时间内打扰你
-
-### 桌面集成
-
-- 系统托盘常驻，右键菜单直达全部功能
-- 开机自启动（写入 HKCU 注册表 Run 项，可在设置里开关）
-- 单实例运行，不会重复启动
-- 静默启动，**不会出现黑色 CMD 控制台窗口**（`pythonw` / `run.vbs`）
-- 退出需输入密码，防止误关（默认 `666`，可在 `ui.py` 中修改）
-
-### 小工具
-
-- ⏱ 倒计时 / 秒表
-- 🔍 区域截图（默认热键 `Ctrl+Shift+A`，可在设置中修改）
-- 🦶 踝泵节律操：左右脚节拍条下落，踩线时做勾脚 → 绷脚；支持交替 / 同步 / 混合三种节奏轮换、自动变速、整体进度条
-- 🧘 提肛训练：竖向蓄力条，3 秒收紧 / 3 秒放松，10 次一组、组间休息 30 秒
-- 👀 眼球追随操：全屏铺满，**8 条追随路线**（十字 / 对角 X / 圆圈 / 8 字 / 方形 / 横扫 / 竖扫 / 螺旋）、60 FPS 平滑动画、彗星拖尾光点、深色护眼底色
+- 每条可单独设置提前 N 分钟提醒
+- 列表按时间倒序，待提醒 / 已提醒状态一眼可见
+- 托盘常驻、开机自启动、单实例运行、静默启动无 CMD 黑框
+- 退出需密码（默认 `666`），防止误关
 
 ## 界面截图
-
-### 动态演示
-
-| 眼球追随操（8 字路线 · 60 FPS） | 踝泵节律操（左右脚交替） |
-| :---: | :---: |
-| <img src="https://cdn.jsdelivr.net/gh/untilpps666/reminder-app@main/docs/screenshots/demo-eye.gif" width="470"> | <img src="https://cdn.jsdelivr.net/gh/untilpps666/reminder-app@main/docs/screenshots/demo-ankle.gif" width="240"> |
-
-### 静态界面
 
 | 踝泵节律操 | 提肛训练 |
 | :---: | :---: |
@@ -80,7 +114,7 @@
 
 1. 打开 [Releases](../../releases) 页面，下载最新版的 `ImportantReminder-v1.0.0.exe`
 2. 双击运行，程序会常驻系统托盘（首次运行可能被 Windows Defender 询问，选择允许即可）
-3. 右键托盘图标 → 「打开」即可看到主界面
+3. 右键托盘图标 → 「打开」即可看到主界面，再点「🛠 工具」选择要做的微运动
 
 > 免安装、免 Python 环境，单文件 exe。
 
@@ -106,10 +140,11 @@ python main.py
 
 | 项目 | 说明 |
 | --- | --- |
+| 建议用法 | 打开「设置」把喝水提醒设成 45 分钟、活动提醒 90 分钟，然后在提醒时顺手做一次踝泵或眼球操 |
 | 开机自启动 | 「设置」里勾选即可，注册表路径会随运行方式自动更新 |
 | 退出程序 | 托盘右键「退出」或主界面「退出」，需输入密码 `666` |
 | 截图热键 | 默认 `Ctrl+Shift+A`，支持 `Alt+Print`、`Ctrl+Alt+S` 等组合 |
-| 数据文件 | `%APPDATA%\重要事项提醒系统\events.json` 与 `settings.json`，纯本地 JSON |
+| 数据文件 | `%APPDATA%\重要事项提醒系统\events.json` 与 `settings.json`，纯本地 JSON，不联网 |
 | 换新版本 | 关掉托盘里的程序，替换 exe 后重新启动即可，数据不会丢 |
 
 ## 自行打包
@@ -141,7 +176,7 @@ build.bat
 ├── eye.py                   # 眼球追随操
 ├── assets/icon.ico          # 多尺寸应用图标
 ├── scripts/make_icon.py     # 图标生成脚本
-├── docs/screenshots/        # README 截图
+├── docs/screenshots/        # README 截图与 GIF
 ├── run.vbs                  # 无黑框静默启动
 └── build.bat                # 一键打包 exe
 ```
@@ -159,6 +194,7 @@ build.bat
 - 提醒需要程序在后台运行（托盘常驻）；关机后需开机自启动重新拉起
 - 打包的 exe 未做代码签名，SmartScreen 可能提示「未知发布者」；部分杀毒软件会对 PyInstaller 单文件 exe 误报，可加入信任白名单
 - 单文件 exe 启动需 10~15 秒自解压，若在意启动速度可改用 `--onedir` 打包
+- 微运动只是日常放松手段，**不构成康复或医疗方案**
 
 ## 贡献
 
@@ -172,6 +208,8 @@ build.bat
 
 ## English
 
-A lightweight Windows reminder app written in pure Python + tkinter: scheduled reminders, drink-water & stand-up nudges, plus three on-desk micro exercises (ankle pump rhythm, Kegel training, eye-tracking follow). Tray-resident, starts with Windows, no console window, no data leaves your machine. Download the single-file exe from [Releases](../../releases), or `pip install -r requirements.txt && python main.py`.
+**A desktop health companion for people who sit too long.** Windows app written in pure Python + tkinter: drink-water & stand-up nudges, plus three 1–5 minute micro exercises you can do at your desk — **ankle pump rhythm** (foot pumps to help lower-leg circulation), **Kegel training** (3s contract / 3s relax, guided), and **eye-tracking follow** (a dot moving along 8 routes on a dark eye-friendly canvas, head still). Tray-resident, starts with Windows, no console window, no data leaves your machine.
 
-If this project helps you, a ⭐ star would be appreciated.
+Download the single-file exe from [Releases](../../releases), or `pip install -r requirements.txt && python main.py`.
+
+Not a medical device — just a friendly reminder to take care of your legs, eyes and habits. If this project helps you, a ⭐ star would be appreciated.
