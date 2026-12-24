@@ -60,6 +60,8 @@ DEFAULT_SETTINGS = {
     "snooze_minutes": 5,
     "sound_on": True,
     "autostart": False,
+    # 退出密码：留空表示退出时只弹确认框（可在「设置」里修改）
+    "exit_password": "",
     # 喝水提醒
     "water_reminder_enabled": False,
     "water_interval_minutes": 45,

@@ -71,6 +71,7 @@ def test_storage():
     s = storage.load_settings()
     assert s["default_advance_minutes"] == 20
     assert s["snooze_minutes"] == 5
+    assert s["exit_password"] == ""  # 默认无退出密码，只弹确认框
     s["default_advance_minutes"] = 30
     storage.save_settings(s)
     s2 = storage.load_settings()

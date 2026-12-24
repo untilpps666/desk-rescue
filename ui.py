@@ -801,6 +801,23 @@ class SettingsDialog(tk.Toplevel):
             bd=0, highlightthickness=0, anchor="w", cursor="hand2",
         ).pack(anchor="w", pady=4)
 
+        # 退出密码（留空 = 退出时只弹确认框）
+        pwd_row = tk.Frame(body, bg=COLOR_BG_SECONDARY)
+        pwd_row.pack(fill="x", pady=(6, 2))
+        tk.Label(pwd_row, text="退出密码", bg=COLOR_BG_SECONDARY,
+                 fg=COLOR_TEXT, font=("Microsoft YaHei UI", 10)
+                 ).pack(side="left")
+        self._exit_password_var = tk.StringVar(
+            value=str(self._settings.get("exit_password", "")))
+        ttk.Entry(pwd_row, textvariable=self._exit_password_var,
+                  width=18, show="*",
+                  font=("Consolas", 10)).pack(side="right")
+        tk.Label(body,
+                 text="留空则退出时只弹确认框；设置后需输密码才能退出，防误关",
+                 bg=COLOR_BG_SECONDARY, fg=COLOR_TEXT_MUTED,
+                 font=("Microsoft YaHei UI", 8)
+                 ).pack(anchor="w", padx=(2, 0), pady=(2, 0))
+
         ttk.Separator(body).pack(fill="x", pady=8)
 
         # ---- 截图快捷键 ----
@@ -982,6 +999,9 @@ class SettingsDialog(tk.Toplevel):
 
         # 截图快捷键
         self._settings["screenshot_hotkey"] = self._hotkey_var.get().strip()
+
+        # 退出密码（留空 = 只弹确认框）
+        self._settings["exit_password"] = self._exit_password_var.get().strip()
 
         self._on_save(self._settings, bool(self._autostart_var.get()))
         self.destroy()
@@ -1473,9 +1493,18 @@ class MainWindow(tk.Tk):
 
     # ---------- 退出 ----------
     def _request_quit(self):
-        # 先确保主窗口可见，密码框才有可靠的父窗口（否则可能弹在后台）
+        # 先确保主窗口可见，确认框才有可靠的父窗口（否则可能弹在后台）
         self.show_window()
-        # 要求输入密码才能退出，防止误触关闭
+        # 退出密码在「设置」里配置；留空则只弹确认框，防止误触关闭
+        exit_password = str(self._settings.get("exit_password", "")).strip()
+        if not exit_password:
+            if messagebox.askyesno(
+                "退出确认",
+                "确定要退出吗？退出后提醒将不再触发。",
+                parent=self,
+            ):
+                self._on_quit_request()
+            return
         from tkinter import simpledialog
         pwd = simpledialog.askstring(
             "退出验证",
@@ -1485,7 +1514,7 @@ class MainWindow(tk.Tk):
         )
         if pwd is None:
             return  # 用户点取消
-        if pwd == "666":
+        if pwd == exit_password:
             self._on_quit_request()
         else:
             messagebox.showerror("密码错误", "密码不正确，已取消退出。")
