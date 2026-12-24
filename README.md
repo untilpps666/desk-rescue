@@ -12,6 +12,9 @@
   <img alt="python" src="https://img.shields.io/badge/python-3.9%2B-3776ab?logo=python&logoColor=white">
   <img alt="for" src="https://img.shields.io/badge/for-%E4%B9%85%E5%9D%90%20%C2%B7%20%E7%94%A8%E7%9C%BC%20%C2%B7%20%E5%8A%9E%E5%85%AC%E6%97%8F-2fa76b">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-2fa76b">
+  <img alt="release" src="https://img.shields.io/github/v/release/untilpps666/reminder-app?color=2fa76b">
+  <img alt="stars" src="https://img.shields.io/github/stars/untilpps666/reminder-app?style=flat&color=ffc107">
+  <img alt="downloads" src="https://img.shields.io/github/downloads/untilpps666/reminder-app/total?color=0078d4">
 </p>
 
 <p align="center">
@@ -198,7 +201,9 @@ build.bat
 
 ## 贡献
 
-欢迎提 Issue 反馈问题、提 PR 补充功能。如果只是想加一个自己的提醒规则或微运动，`models.py` 和 `ankle.py` / `kegel.py` / `eye.py` 都是独立的，照着现有窗口类复制改就行。
+如果这个小工具帮到了你，点个 ⭐ Star 是对作者最大的鼓励，也能让更多久坐的人看到它。
+
+欢迎提 Issue 反馈问题、提 PR 补充功能（见 [CONTRIBUTING.md](CONTRIBUTING.md)）。如果只是想加一个自己的提醒规则或微运动，`models.py` 和 `ankle.py` / `kegel.py` / `eye.py` 都是独立的，照着现有窗口类复制改就行。
 
 ## License
 

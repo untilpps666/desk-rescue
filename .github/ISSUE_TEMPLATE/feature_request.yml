@@ -1,0 +1,22 @@
+name: 功能建议
+description: 新的提醒规则、微运动或改进想法
+title: "[建议] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你想解决什么问题？
+      description: 比如久坐、用眼、喝水方面的具体场景
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 你希望它怎么工作？
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 其他补充（可选）

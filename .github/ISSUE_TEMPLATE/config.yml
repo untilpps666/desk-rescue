@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 使用问题先看 README
+    url: https://github.com/untilpps666/reminder-app#readme
+    about: 下载、运行、常见提示都在 README 里
