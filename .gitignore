@@ -33,3 +33,6 @@ _vendor/
 
 # 编辑器 / IDE 本地配置
 .trae/
+
+# 本地预览产物（README 渲染截图等，仅本地查看）
+preview/
