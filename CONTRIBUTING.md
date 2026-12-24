@@ -12,8 +12,8 @@
 ## 本地运行
 
 ```bash
-git clone https://github.com/untilpps666/reminder-app.git
-cd reminder-app
+git clone https://github.com/untilpps666/desk-rescue.git
+cd desk-rescue
 pip install -r requirements.txt
 python main.py
 ```

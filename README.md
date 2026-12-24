@@ -4,7 +4,7 @@
 > 纯 Python + tkinter，装完就忘，托盘常驻，不联网、不上传任何数据。
 
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/untilpps666/reminder-app@main/docs/screenshots/01-main.png" width="860" alt="主界面">
+  <img src="https://cdn.jsdelivr.net/gh/untilpps666/desk-rescue@main/docs/screenshots/01-main.png" width="860" alt="主界面">
 </p>
 
 <p align="center">
@@ -12,9 +12,9 @@
   <img alt="python" src="https://img.shields.io/badge/python-3.9%2B-3776ab?logo=python&logoColor=white">
   <img alt="for" src="https://img.shields.io/badge/for-%E4%B9%85%E5%9D%90%20%C2%B7%20%E7%94%A8%E7%9C%BC%20%C2%B7%20%E5%8A%9E%E5%85%AC%E6%97%8F-2fa76b">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-2fa76b">
-  <img alt="release" src="https://img.shields.io/github/v/release/untilpps666/reminder-app?color=2fa76b">
-  <img alt="stars" src="https://img.shields.io/github/stars/untilpps666/reminder-app?style=flat&color=ffc107">
-  <img alt="downloads" src="https://img.shields.io/github/downloads/untilpps666/reminder-app/total?color=0078d4">
+  <img alt="release" src="https://img.shields.io/github/v/release/untilpps666/desk-rescue?color=2fa76b">
+  <img alt="stars" src="https://img.shields.io/github/stars/untilpps666/desk-rescue?style=flat&color=ffc107">
+  <img alt="downloads" src="https://img.shields.io/github/downloads/untilpps666/desk-rescue/total?color=0078d4">
 </p>
 
 <p align="center">
@@ -56,7 +56,7 @@
 - 坐办公室最隐蔽：桌下动脚，看不出来
 
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/untilpps666/reminder-app@main/docs/screenshots/demo-ankle.gif" width="300" alt="踝泵节律操">
+  <img src="https://cdn.jsdelivr.net/gh/untilpps666/desk-rescue@main/docs/screenshots/demo-ankle.gif" width="300" alt="踝泵节律操">
 </p>
 
 ### 🧘 提肛训练
@@ -68,7 +68,7 @@
 - 全程自然呼吸，不憋气
 
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/untilpps666/reminder-app@main/docs/screenshots/03-kegel.png" width="330" alt="提肛训练">
+  <img src="https://cdn.jsdelivr.net/gh/untilpps666/desk-rescue@main/docs/screenshots/03-kegel.png" width="330" alt="提肛训练">
 </p>
 
 ### 👀 眼球追随操
@@ -81,7 +81,7 @@
 - 底部固定提示：头不动，只转动眼睛跟随光点（不适请停止）
 
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/untilpps666/reminder-app@main/docs/screenshots/demo-eye.gif" width="620" alt="眼球追随操">
+  <img src="https://cdn.jsdelivr.net/gh/untilpps666/desk-rescue@main/docs/screenshots/demo-eye.gif" width="620" alt="眼球追随操">
 </p>
 
 ## 不让你忘记喝水与起身
@@ -105,11 +105,11 @@
 
 | 踝泵节律操 | 提肛训练 |
 | :---: | :---: |
-| <img src="https://cdn.jsdelivr.net/gh/untilpps666/reminder-app@main/docs/screenshots/02-ankle.png" width="360"> | <img src="https://cdn.jsdelivr.net/gh/untilpps666/reminder-app@main/docs/screenshots/03-kegel.png" width="330"> |
+| <img src="https://cdn.jsdelivr.net/gh/untilpps666/desk-rescue@main/docs/screenshots/02-ankle.png" width="360"> | <img src="https://cdn.jsdelivr.net/gh/untilpps666/desk-rescue@main/docs/screenshots/03-kegel.png" width="330"> |
 
 | 眼球追随操 | 到点提醒弹窗 |
 | :---: | :---: |
-| <img src="https://cdn.jsdelivr.net/gh/untilpps666/reminder-app@main/docs/screenshots/04-eye.png" width="520"> | <img src="https://cdn.jsdelivr.net/gh/untilpps666/reminder-app@main/docs/screenshots/05-reminder.png" width="300"> |
+| <img src="https://cdn.jsdelivr.net/gh/untilpps666/desk-rescue@main/docs/screenshots/04-eye.png" width="520"> | <img src="https://cdn.jsdelivr.net/gh/untilpps666/desk-rescue@main/docs/screenshots/05-reminder.png" width="300"> |
 
 ## 快速开始
 
@@ -129,8 +129,8 @@
 ### 方式二：从源码运行
 
 ```bash
-git clone https://github.com/untilpps666/reminder-app.git
-cd reminder-app
+git clone https://github.com/untilpps666/desk-rescue.git
+cd desk-rescue
 pip install -r requirements.txt
 python main.py
 ```
