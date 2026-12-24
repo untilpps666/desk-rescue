@@ -3,7 +3,7 @@
 > 一个纯 Python + tkinter 写的 Windows 桌面提醒工具：重要事项提醒 + 喝水 / 久坐提醒 + 工位微运动（踝泵节律操、提肛训练、眼球追随操）。
 
 <p align="center">
-  <img src="docs/screenshots/01-main.png" width="860" alt="主界面">
+  <img src="https://cdn.jsdelivr.net/gh/untilpps666/reminder-app@main/docs/screenshots/01-main.png" width="860" alt="主界面">
 </p>
 
 <p align="center">
@@ -60,11 +60,11 @@
 
 | 踝泵节律操 | 提肛训练 |
 | :---: | :---: |
-| <img src="docs/screenshots/02-ankle.png" width="360"> | <img src="docs/screenshots/03-kegel.png" width="330"> |
+| <img src="https://cdn.jsdelivr.net/gh/untilpps666/reminder-app@main/docs/screenshots/02-ankle.png" width="360"> | <img src="https://cdn.jsdelivr.net/gh/untilpps666/reminder-app@main/docs/screenshots/03-kegel.png" width="330"> |
 
 | 眼球追随操 | 到点提醒弹窗 |
 | :---: | :---: |
-| <img src="docs/screenshots/04-eye.png" width="520"> | <img src="docs/screenshots/05-reminder.png" width="300"> |
+| <img src="https://cdn.jsdelivr.net/gh/untilpps666/reminder-app@main/docs/screenshots/04-eye.png" width="520"> | <img src="https://cdn.jsdelivr.net/gh/untilpps666/reminder-app@main/docs/screenshots/05-reminder.png" width="300"> |
 
 ## 快速开始
 
