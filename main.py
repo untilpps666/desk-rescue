@@ -19,8 +19,11 @@ if os.path.isdir(_VENDOR) and _VENDOR not in sys.path:
 
 import tkinter as tk  # noqa: E402
 
+import ankle  # noqa: E402
 import autostart  # noqa: E402
+import eye  # noqa: E402
 import hotkey  # noqa: E402
+import kegel  # noqa: E402
 import reminder  # noqa: E402
 import screenshot  # noqa: E402
 import storage  # noqa: E402
@@ -86,6 +89,11 @@ class ReminderApp:
         self.events: List[ReminderEvent] = storage.load_events()
         self.settings: dict = storage.load_settings()
 
+        # 踝泵节律操 / 提肛训练 / 眼球操窗口（单例，重复点击时置顶）
+        self._ankle_window = None
+        self._kegel_window = None
+        self._eye_window = None
+
         # 创建主窗口（但先不 mainloop）
         self.root = MainWindow(
             events=self.events,
@@ -96,6 +104,9 @@ class ReminderApp:
             on_quit_request=self.quit,
             on_open_countdown=self.open_countdown,
             on_open_stopwatch=self.open_stopwatch,
+            on_open_ankle=self.open_ankle,
+            on_open_kegel=self.open_kegel,
+            on_open_eye=self.open_eye,
         )
 
         # 调度器（后台线程）
@@ -115,7 +126,10 @@ class ReminderApp:
             on_screenshot=self._ui_call(self.take_screenshot),
             on_open_countdown=self._ui_call(self.open_countdown),
             on_open_stopwatch=self._ui_call(self.open_stopwatch),
-            on_quit=self.quit,
+            on_open_ankle=self._ui_call(self.open_ankle),
+            on_open_kegel=self._ui_call(self.open_kegel),
+            on_open_eye=self._ui_call(self.open_eye),
+            on_quit=self._ui_call(self.root._request_quit),
         )
 
         # 同步健康提醒事件
@@ -296,6 +310,45 @@ class ReminderApp:
         """打开秒表窗口。"""
         try:
             timer_tool.StopwatchDialog(self.root)
+        except Exception:
+            pass
+
+    def open_ankle(self):
+        """打开踝泵节律操窗口（单例）。"""
+        try:
+            if (self._ankle_window is not None
+                    and self._ankle_window.winfo_exists()):
+                self._ankle_window.deiconify()
+                self._ankle_window.lift()
+                self._ankle_window.focus_force()
+                return
+            self._ankle_window = ankle.AnkleRhythmWindow(self.root)
+        except Exception:
+            pass
+
+    def open_kegel(self):
+        """打开提肛训练窗口（单例）。"""
+        try:
+            if (self._kegel_window is not None
+                    and self._kegel_window.winfo_exists()):
+                self._kegel_window.deiconify()
+                self._kegel_window.lift()
+                self._kegel_window.focus_force()
+                return
+            self._kegel_window = kegel.KegelWindow(self.root)
+        except Exception:
+            pass
+
+    def open_eye(self):
+        """打开眼球追随操窗口（单例）。"""
+        try:
+            if (self._eye_window is not None
+                    and self._eye_window.winfo_exists()):
+                self._eye_window.deiconify()
+                self._eye_window.lift()
+                self._eye_window.focus_force()
+                return
+            self._eye_window = eye.EyeFollowWindow(self.root)
         except Exception:
             pass
 

@@ -28,19 +28,19 @@ from models import (
 
 DATETIME_FMT = "%Y-%m-%d %H:%M"
 
-# ---------- 配色 ----------
-COLOR_BG = "#1a1b26"            # 主背景
-COLOR_BG_SECONDARY = "#24283b"  # 次级背景（卡片）
-COLOR_BG_TERTIARY = "#2f334d"   # 三级背景（输入框）
-COLOR_ACCENT = "#7aa2f7"        # 主色调（蓝）
-COLOR_ACCENT_HOVER = "#9ab5f5"  # 悬停
-COLOR_WARN = "#f7768e"          # 警示（红粉）
-COLOR_SUCCESS = "#9ece6a"       # 成功（绿）
-COLOR_GOLD = "#e0af68"          # 金（待办）
-COLOR_TEXT = "#c0caf5"          # 主文字
-COLOR_TEXT_SECONDARY = "#a9b1d6"# 次级文字
-COLOR_TEXT_MUTED = "#565f89"    # 弱化文字
-COLOR_BORDER = "#414868"        # 边框
+# ---------- 配色（浅色清爽主题） ----------
+COLOR_BG = "#f4f7fb"            # 主背景（浅雾蓝）
+COLOR_BG_SECONDARY = "#ffffff"  # 卡片背景
+COLOR_BG_TERTIARY = "#eef3fa"   # 输入框/次级底色
+COLOR_ACCENT = "#2f7cf6"        # 主色调（清爽蓝）
+COLOR_ACCENT_HOVER = "#5b9bff"  # 悬停
+COLOR_WARN = "#e5484d"          # 警示（红）
+COLOR_SUCCESS = "#2fa76b"       # 成功（绿）
+COLOR_GOLD = "#d98324"          # 待办（琥珀）
+COLOR_TEXT = "#22303f"          # 主文字
+COLOR_TEXT_SECONDARY = "#5b6b80"# 次级文字
+COLOR_TEXT_MUTED = "#96a3b5"    # 弱化文字
+COLOR_BORDER = "#dde5f0"        # 边框
 
 
 def apply_theme(root: tk.Tk) -> None:
@@ -80,42 +80,55 @@ def apply_theme(root: tk.Tk) -> None:
 
         # ---------- TButton ----------
         style.configure("TButton",
-                        background=COLOR_BG_TERTIARY,
+                        background="#e8eff9",
                         foreground=COLOR_TEXT,
                         borderwidth=0,
                         focusthickness=0,
-                        padding=(14, 8),
+                        padding=(12, 6),
                         font=("Microsoft YaHei UI", 10))
         style.map("TButton",
-                  background=[("active", COLOR_BORDER),
-                              ("pressed", COLOR_BORDER),
+                  background=[("active", "#dbe7f6"),
+                              ("pressed", "#dbe7f6"),
                               ("disabled", COLOR_BG)],
                   foreground=[("disabled", COLOR_TEXT_MUTED)])
 
+        # ---------- TMenubutton ----------
+        style.configure("TMenubutton",
+                        background=COLOR_BG_TERTIARY,
+                        foreground=COLOR_TEXT,
+                        borderwidth=0,
+                        padding=(12, 6),
+                        font=("Microsoft YaHei UI", 10))
+        style.map("TMenubutton",
+                  background=[("active", COLOR_BORDER)],
+                  foreground=[("active", COLOR_TEXT),
+                              ("disabled", COLOR_TEXT_MUTED)])
+
         style.configure("Primary.TButton",
                         background=COLOR_ACCENT,
-                        foreground="#1a1b26",
+                        foreground="#ffffff",
                         borderwidth=0,
-                        padding=(16, 8),
+                        padding=(14, 7),
                         font=("Microsoft YaHei UI", 10, "bold"))
         style.map("Primary.TButton",
                   background=[("active", COLOR_ACCENT_HOVER),
-                              ("pressed", COLOR_ACCENT_HOVER)])
+                              ("pressed", COLOR_ACCENT_HOVER)],
+                  foreground=[("disabled", "#e8eef7")])
 
         style.configure("Danger.TButton",
                         background=COLOR_WARN,
-                        foreground="#1a1b26",
+                        foreground="#ffffff",
                         borderwidth=0,
-                        padding=(16, 8),
+                        padding=(14, 7),
                         font=("Microsoft YaHei UI", 10, "bold"))
         style.map("Danger.TButton",
-                  background=[("active", "#ff94a6")])
+                  background=[("active", "#f26d72")])
 
         style.configure("Ghost.TButton",
                         background=COLOR_BG_SECONDARY,
                         foreground=COLOR_TEXT_SECONDARY,
                         borderwidth=1,
-                        padding=(10, 6),
+                        padding=(10, 5),
                         font=("Microsoft YaHei UI", 9))
         style.map("Ghost.TButton",
                   background=[("active", COLOR_BG_TERTIARY)])
@@ -152,7 +165,7 @@ def apply_theme(root: tk.Tk) -> None:
         root.option_add("*TCombobox*Listbox.background", COLOR_BG_SECONDARY)
         root.option_add("*TCombobox*Listbox.foreground", COLOR_TEXT)
         root.option_add("*TCombobox*Listbox.selectBackground", COLOR_ACCENT)
-        root.option_add("*TCombobox*Listbox.selectForeground", "#1a1b26")
+        root.option_add("*TCombobox*Listbox.selectForeground", "#ffffff")
         root.option_add("*TCombobox*Listbox.font", ("Microsoft YaHei UI", 10))
 
         # ---------- TSpinbox ----------
@@ -169,10 +182,20 @@ def apply_theme(root: tk.Tk) -> None:
                         background=COLOR_BG_SECONDARY,
                         foreground=COLOR_TEXT,
                         font=("Microsoft YaHei UI", 10),
-                        indicatorcolor=COLOR_BG_TERTIARY)
+                        indicatorbackground="#ffffff",
+                        indicatorforeground=COLOR_ACCENT,
+                        upperbordercolor=COLOR_BORDER,
+                        lowerbordercolor=COLOR_BORDER,
+                        indicatorsize=12,
+                        indicatormargin=4)
         style.map("TCheckbutton",
-                  background=[("active", COLOR_BG_SECONDARY)])
-        style.configure("Light.TCheckbutton", background=COLOR_BG)
+                  background=[("active", COLOR_BG_SECONDARY)],
+                  indicatorbackground=[("pressed", COLOR_BG_TERTIARY),
+                                       ("selected", "#ffffff")])
+        style.configure("Light.TCheckbutton",
+                        background=COLOR_BG_SECONDARY,
+                        indicatorbackground="#ffffff",
+                        indicatorforeground=COLOR_ACCENT)
 
         # ---------- Treeview ----------
         style.configure("Treeview",
@@ -180,7 +203,7 @@ def apply_theme(root: tk.Tk) -> None:
                         foreground=COLOR_TEXT,
                         fieldbackground=COLOR_BG_SECONDARY,
                         borderwidth=0,
-                        rowheight=32,
+                        rowheight=28,
                         font=("Microsoft YaHei UI", 10))
         style.configure("Treeview.Heading",
                         background=COLOR_BG_TERTIARY,
@@ -189,10 +212,10 @@ def apply_theme(root: tk.Tk) -> None:
                         font=("Microsoft YaHei UI", 10, "bold"),
                         padding=8)
         style.map("Treeview",
-                  background=[("selected", "#3b4261")],
-                  foreground=[("selected", "white")])
+                  background=[("selected", "#dbeafe")],
+                  foreground=[("selected", COLOR_TEXT)])
         style.map("Treeview.Heading",
-                  background=[("active", COLOR_BORDER)])
+                  background=[("active", "#e2ebf8")])
 
         # ---------- TNotebook ----------
         style.configure("TNotebook", background=COLOR_BG, borderwidth=0)
@@ -343,7 +366,7 @@ class CalendarPicker(tk.Frame):
 
             if is_selected:
                 bg = COLOR_ACCENT
-                fg = "#1a1b26"
+                fg = "#ffffff"
                 font = ("Microsoft YaHei UI", 9, "bold")
             elif is_today:
                 bg = COLOR_BG_TERTIARY
@@ -474,10 +497,10 @@ class GradientHeader(tk.Canvas):
         h = self._height
         if w <= 1:
             return
-        # 从左到右渐变：#7aa2f7 -> #bb9af7（蓝紫）
+        # 浅色渐变：#e8f2ff -> #e6f7f1（淡蓝到淡薄荷）
         steps = w
-        c1 = (0x7a, 0xa2, 0xf7)   # 7aa2f7
-        c2 = (0xbb, 0x9a, 0xf7)   # bb9af7
+        c1 = (0xe8, 0xf2, 0xff)   # e8f2ff
+        c2 = (0xe6, 0xf7, 0xf1)   # e6f7f1
         for i in range(steps):
             r = int(c1[0] + (c2[0] - c1[0]) * i / steps)
             g = int(c1[1] + (c2[1] - c1[1]) * i / steps)
@@ -485,14 +508,17 @@ class GradientHeader(tk.Canvas):
             color = f"#{r:02x}{g:02x}{b:02x}"
             self.create_line(i, 0, i, h, fill=color)
 
+        # 底部细分隔线
+        self.create_line(0, h - 1, w, h - 1, fill=COLOR_BORDER)
+
         # 标题文字
-        self.create_text(24, h // 2 - 8, anchor="w",
-                         text=self._text, fill="white",
-                         font=("Microsoft YaHei UI", 18, "bold"))
+        self.create_text(20, h // 2 - 4, anchor="w",
+                         text=self._text, fill="#17395f",
+                         font=("Microsoft YaHei UI", 15, "bold"))
         if self._subtitle:
-            self.create_text(24, h // 2 + 14, anchor="w",
-                             text=self._subtitle, fill="#e0e3ff",
-                             font=("Microsoft YaHei UI", 10))
+            self.create_text(20, h // 2 + 15, anchor="w",
+                             text=self._subtitle, fill="#54708f",
+                             font=("Microsoft YaHei UI", 9))
 
 
 # =========================================================
@@ -536,11 +562,11 @@ class EventDialog(tk.Toplevel):
         header = GradientHeader(self,
                                 text="编辑提醒" if self._event else "新建提醒",
                                 subtitle="设置重要事项与提醒时间",
-                                height=64)
+                                height=54)
         header.pack(fill="x", side="top")
 
         # 主体
-        body = tk.Frame(self, bg=COLOR_BG_SECONDARY, padx=20, pady=16)
+        body = tk.Frame(self, bg=COLOR_BG_SECONDARY, padx=16, pady=12)
         body.pack(fill="both", expand=True)
 
         # ---- 事项名称 ----
@@ -602,7 +628,7 @@ class EventDialog(tk.Toplevel):
         tk.Label(right, text="备注", bg=COLOR_BG_SECONDARY,
                  fg=COLOR_TEXT_SECONDARY,
                  font=("Microsoft YaHei UI", 9)).pack(anchor="w")
-        self._desc_text = tk.Text(right, width=24, height=6,
+        self._desc_text = tk.Text(right, width=24, height=5,
                                   bg=COLOR_BG_TERTIARY, fg=COLOR_TEXT,
                                   relief="flat",
                                   insertbackground=COLOR_ACCENT,
@@ -709,10 +735,10 @@ class SettingsDialog(tk.Toplevel):
     def _build_ui(self):
         header = GradientHeader(self, text="设置",
                                 subtitle="调整提醒偏好与系统行为",
-                                height=56)
+                                height=48)
         header.pack(fill="x", side="top")
 
-        body = tk.Frame(self, bg=COLOR_BG_SECONDARY, padx=24, pady=16)
+        body = tk.Frame(self, bg=COLOR_BG_SECONDARY, padx=18, pady=12)
         body.pack(fill="both", expand=True)
 
         # 默认提前分钟
@@ -745,27 +771,37 @@ class SettingsDialog(tk.Toplevel):
                  fg=COLOR_TEXT_MUTED,
                  font=("Microsoft YaHei UI", 9)).pack(side="right", padx=4)
 
-        ttk.Separator(body).pack(fill="x", pady=12)
+        ttk.Separator(body).pack(fill="x", pady=8)
 
         # 声音开关
         self._sound_var = tk.BooleanVar(
             value=bool(self._settings.get("sound_on", True)))
-        ttk.Checkbutton(
+        tk.Checkbutton(
             body,
             text="提醒时播放提示音",
             variable=self._sound_var,
-            style="Light.TCheckbutton",
+            bg=COLOR_BG_SECONDARY, fg=COLOR_TEXT,
+            selectcolor="#ffffff",
+            activebackground=COLOR_BG_SECONDARY,
+            activeforeground=COLOR_TEXT,
+            font=("Microsoft YaHei UI", 10),
+            bd=0, highlightthickness=0, anchor="w", cursor="hand2",
         ).pack(anchor="w", pady=4)
 
         # 开机自启动
-        ttk.Checkbutton(
+        tk.Checkbutton(
             body,
             text="开机自动启动",
             variable=self._autostart_var,
-            style="Light.TCheckbutton",
+            bg=COLOR_BG_SECONDARY, fg=COLOR_TEXT,
+            selectcolor="#ffffff",
+            activebackground=COLOR_BG_SECONDARY,
+            activeforeground=COLOR_TEXT,
+            font=("Microsoft YaHei UI", 10),
+            bd=0, highlightthickness=0, anchor="w", cursor="hand2",
         ).pack(anchor="w", pady=4)
 
-        ttk.Separator(body).pack(fill="x", pady=12)
+        ttk.Separator(body).pack(fill="x", pady=8)
 
         # ---- 截图快捷键 ----
         tk.Label(body, text="📷  截图",
@@ -793,7 +829,7 @@ class SettingsDialog(tk.Toplevel):
                  font=("Microsoft YaHei UI", 8)
                  ).pack(anchor="w", padx=(2, 0), pady=(2, 0))
 
-        ttk.Separator(body).pack(fill="x", pady=12)
+        ttk.Separator(body).pack(fill="x", pady=8)
 
         # ---- 健康提醒 ----
         tk.Label(body, text="💧  健康提醒",
@@ -804,11 +840,16 @@ class SettingsDialog(tk.Toplevel):
         # 喝水提醒 - 开关
         self._water_enabled_var = tk.BooleanVar(
             value=bool(self._settings.get("water_reminder_enabled", False)))
-        ttk.Checkbutton(
+        tk.Checkbutton(
             body,
             text="开启喝水提醒",
             variable=self._water_enabled_var,
-            style="Light.TCheckbutton",
+            bg=COLOR_BG_SECONDARY, fg=COLOR_TEXT,
+            selectcolor="#ffffff",
+            activebackground=COLOR_BG_SECONDARY,
+            activeforeground=COLOR_TEXT,
+            font=("Microsoft YaHei UI", 10),
+            bd=0, highlightthickness=0, anchor="w", cursor="hand2",
         ).pack(anchor="w", pady=2)
 
         # 喝水提醒 - 间隔 + 时间段
@@ -844,11 +885,16 @@ class SettingsDialog(tk.Toplevel):
         # 活动提醒 - 开关
         self._activity_enabled_var = tk.BooleanVar(
             value=bool(self._settings.get("activity_reminder_enabled", False)))
-        ttk.Checkbutton(
+        tk.Checkbutton(
             body,
             text="开启活动提醒",
             variable=self._activity_enabled_var,
-            style="Light.TCheckbutton",
+            bg=COLOR_BG_SECONDARY, fg=COLOR_TEXT,
+            selectcolor="#ffffff",
+            activebackground=COLOR_BG_SECONDARY,
+            activeforeground=COLOR_TEXT,
+            font=("Microsoft YaHei UI", 10),
+            bd=0, highlightthickness=0, anchor="w", cursor="hand2",
         ).pack(anchor="w", pady=(10, 2))
 
         # 活动提醒 - 间隔 + 时间段
@@ -957,11 +1003,14 @@ class MainWindow(tk.Tk):
         on_quit_request: Callable[[], None],
         on_open_countdown: Optional[Callable[[], None]] = None,
         on_open_stopwatch: Optional[Callable[[], None]] = None,
+        on_open_ankle: Optional[Callable[[], None]] = None,
+        on_open_kegel: Optional[Callable[[], None]] = None,
+        on_open_eye: Optional[Callable[[], None]] = None,
     ):
         super().__init__()
         self.title("重要事项提醒系统")
-        self.geometry("960x620")
-        self.minsize(820, 520)
+        self.geometry("900x600")
+        self.minsize(780, 500)
         self.configure(bg=COLOR_BG)
 
         # 应用主题
@@ -975,6 +1024,9 @@ class MainWindow(tk.Tk):
         self._on_quit_request = on_quit_request
         self._on_open_countdown = on_open_countdown
         self._on_open_stopwatch = on_open_stopwatch
+        self._on_open_ankle = on_open_ankle
+        self._on_open_kegel = on_open_kegel
+        self._on_open_eye = on_open_eye
 
         self._build_ui()
         self._refresh_list()
@@ -985,11 +1037,11 @@ class MainWindow(tk.Tk):
         # 顶部渐变标题栏
         header = GradientHeader(self, text="重要事项提醒系统",
                                 subtitle="⏰ 不错过每一个重要时刻",
-                                height=72)
+                                height=60)
         header.pack(fill="x", side="top")
 
         # 工具栏
-        toolbar = tk.Frame(self, bg=COLOR_BG, padx=12, pady=10)
+        toolbar = tk.Frame(self, bg=COLOR_BG, padx=10, pady=6)
         toolbar.pack(fill="x", side="top")
 
         ttk.Button(toolbar, text="＋ 新增提醒", style="Primary.TButton",
@@ -998,142 +1050,168 @@ class MainWindow(tk.Tk):
         ttk.Button(toolbar, text="删除", style="Danger.TButton",
                    command=self.delete_event).pack(side="left", padx=4)
 
-        ttk.Separator(toolbar, orient="vertical").pack(side="left", fill="y", padx=8)
+        ttk.Separator(toolbar, orient="vertical").pack(side="left", fill="y", padx=6)
 
-        ttk.Button(toolbar, text="⏱ 倒计时",
-                   command=self._open_countdown).pack(side="left", padx=4)
-        ttk.Button(toolbar, text="⏱ 秒表",
-                   command=self._open_stopwatch).pack(side="left", padx=4)
+        # 小工具收进下拉菜单，保持工具栏一行紧凑
+        tools_btn = ttk.Menubutton(toolbar, text="🛠 工具")
+        tools_menu = tk.Menu(
+            tools_btn, tearoff=0,
+            bg=COLOR_BG_SECONDARY, fg=COLOR_TEXT,
+            activebackground=COLOR_ACCENT, activeforeground="#ffffff",
+            bd=0, font=("Microsoft YaHei UI", 9),
+        )
+        tools_menu.add_command(label="⏱  倒计时", command=self._open_countdown)
+        tools_menu.add_command(label="⏱  秒表", command=self._open_stopwatch)
+        tools_menu.add_separator()
+        tools_menu.add_command(label="🦶  踝泵节律操", command=self._open_ankle)
+        tools_menu.add_command(label="🧘  提肛训练", command=self._open_kegel)
+        tools_menu.add_command(label="👀  眼球追随操", command=self._open_eye)
+        tools_btn["menu"] = tools_menu
+        tools_btn.pack(side="left", padx=4)
 
-        ttk.Separator(toolbar, orient="vertical").pack(side="left", fill="y", padx=8)
+        ttk.Separator(toolbar, orient="vertical").pack(side="left", fill="y", padx=6)
 
         ttk.Button(toolbar, text="⚙ 设置", command=self.open_settings).pack(side="left", padx=4)
         ttk.Button(toolbar, text="退出", style="Ghost.TButton",
                    command=self._request_quit).pack(side="right", padx=4)
 
-        # 统计条
-        self._stats_frame = tk.Frame(self, bg=COLOR_BG, padx=12, pady=8)
-        self._stats_frame.pack(fill="x", side="top")
+        # ---- 概览卡：统计 + 健康提醒（合并成一张卡，紧凑布局） ----
+        overview = tk.Frame(self, bg=COLOR_BG_SECONDARY, padx=12, pady=8)
+        overview.pack(fill="x", side="top", padx=10, pady=(0, 6))
+
+        # 第一行：统计
+        stats_row = tk.Frame(overview, bg=COLOR_BG_SECONDARY)
+        stats_row.pack(fill="x")
 
         self._total_var = tk.StringVar(value="0")
         self._active_var = tk.StringVar(value="0")
         self._done_var = tk.StringVar(value="0")
         self._next_var = tk.StringVar(value="暂无待办")
 
-        def make_stat(parent, label, var, color):
-            card = tk.Frame(parent, bg=COLOR_BG_SECONDARY, padx=16, pady=10)
-            tk.Label(card, text=label, bg=COLOR_BG_SECONDARY,
-                     fg=COLOR_TEXT_SECONDARY,
-                     font=("Microsoft YaHei UI", 9)).pack(anchor="w")
-            tk.Label(card, textvariable=var, bg=COLOR_BG_SECONDARY,
+        def stat_item(parent, label, var, color):
+            box = tk.Frame(parent, bg=COLOR_BG_SECONDARY)
+            tk.Label(box, text=label, bg=COLOR_BG_SECONDARY,
+                     fg=COLOR_TEXT_MUTED,
+                     font=("Microsoft YaHei UI", 9)).pack(side="left")
+            tk.Label(box, textvariable=var, bg=COLOR_BG_SECONDARY,
                      fg=color,
-                     font=("Microsoft YaHei UI", 18, "bold")).pack(anchor="w", pady=(2, 0))
-            return card
+                     font=("Microsoft YaHei UI", 12, "bold")
+                     ).pack(side="left", padx=(5, 0))
+            return box
 
-        make_stat(self._stats_frame, "总提醒数", self._total_var,
-                  COLOR_ACCENT).pack(side="left", padx=4, fill="x", expand=True)
-        make_stat(self._stats_frame, "待提醒", self._active_var,
-                  COLOR_GOLD).pack(side="left", padx=4, fill="x", expand=True)
-        make_stat(self._stats_frame, "已完成", self._done_var,
-                  COLOR_SUCCESS).pack(side="left", padx=4, fill="x", expand=True)
-        make_stat(self._stats_frame, "下一次", self._next_var,
-                  COLOR_WARN).pack(side="left", padx=4, fill="x", expand=True)
+        stat_item(stats_row, "全部", self._total_var,
+                  COLOR_ACCENT).pack(side="left", padx=(0, 16))
+        stat_item(stats_row, "待提醒", self._active_var,
+                  COLOR_GOLD).pack(side="left", padx=(0, 16))
+        stat_item(stats_row, "已完成", self._done_var,
+                  COLOR_SUCCESS).pack(side="left")
 
-        # ---- 健康提醒卡片 ----
-        self._health_frame = tk.Frame(self, bg=COLOR_BG, padx=12, pady=4)
-        self._health_frame.pack(fill="x", side="top")
+        next_box = tk.Frame(stats_row, bg=COLOR_BG_SECONDARY)
+        next_box.pack(side="right")
+        tk.Label(next_box, text="下一次", bg=COLOR_BG_SECONDARY,
+                 fg=COLOR_TEXT_MUTED,
+                 font=("Microsoft YaHei UI", 9)).pack(side="left")
+        tk.Label(next_box, textvariable=self._next_var,
+                 bg=COLOR_BG_SECONDARY, fg=COLOR_WARN,
+                 font=("Microsoft YaHei UI", 10, "bold")
+                 ).pack(side="left", padx=(5, 0))
 
-        health_card = tk.Frame(self._health_frame, bg=COLOR_BG_SECONDARY,
-                               padx=16, pady=10)
-        health_card.pack(fill="x")
+        # 细分隔线
+        tk.Frame(overview, bg=COLOR_BORDER, height=1).pack(
+            fill="x", pady=(6, 4))
 
-        tk.Label(health_card, text="💧  健康提醒",
-                 bg=COLOR_BG_SECONDARY, fg=COLOR_ACCENT,
-                 font=("Microsoft YaHei UI", 11, "bold")
-                 ).pack(anchor="w", pady=(0, 8))
-
-        # 喝水提醒行
-        water_row = tk.Frame(health_card, bg=COLOR_BG_SECONDARY)
-        water_row.pack(fill="x", pady=3)
+        # 第二行：喝水提醒
+        water_row = tk.Frame(overview, bg=COLOR_BG_SECONDARY)
+        water_row.pack(fill="x", pady=1)
         self._water_enabled_var = tk.BooleanVar(
             value=bool(self._settings.get("water_reminder_enabled", False)))
-        ttk.Checkbutton(
+        tk.Checkbutton(
             water_row,
-            text="喝水提醒",
+            text="💧 喝水",
             variable=self._water_enabled_var,
-            style="Light.TCheckbutton",
+            bg=COLOR_BG_SECONDARY, fg=COLOR_TEXT,
+            selectcolor="#ffffff",
+            activebackground=COLOR_BG_SECONDARY,
+            activeforeground=COLOR_TEXT,
+            font=("Microsoft YaHei UI", 10),
+            bd=0, highlightthickness=0, cursor="hand2",
             command=self._on_water_toggled,
         ).pack(side="left")
-        tk.Label(water_row, text="间隔",
+        tk.Label(water_row, text="每",
                  bg=COLOR_BG_SECONDARY, fg=COLOR_TEXT_SECONDARY,
                  font=("Microsoft YaHei UI", 9)
-                 ).pack(side="left", padx=(16, 0))
+                 ).pack(side="left", padx=(14, 2))
         self._water_interval_var = tk.IntVar(
             value=int(self._settings.get("water_interval_minutes", 45)))
         self._water_spin = ttk.Spinbox(
             water_row, from_=5, to=240,
-            textvariable=self._water_interval_var, width=5,
+            textvariable=self._water_interval_var, width=4,
             command=self._on_health_interval_changed)
-        self._water_spin.pack(side="left", padx=2)
+        self._water_spin.pack(side="left")
         self._water_spin.bind("<FocusOut>", lambda e: self._on_health_interval_changed())
         self._water_spin.bind("<Return>", lambda e: self._on_health_interval_changed())
         tk.Label(water_row, text="分钟",
                  bg=COLOR_BG_SECONDARY, fg=COLOR_TEXT_MUTED,
                  font=("Microsoft YaHei UI", 9)
-                 ).pack(side="left", padx=2)
+                 ).pack(side="left", padx=(2, 0))
 
         self._water_next_var = tk.StringVar(value="")
         tk.Label(water_row, textvariable=self._water_next_var,
-                 bg=COLOR_BG_SECONDARY, fg="#7dcfff",
-                 font=("Microsoft YaHei UI", 11, "bold"),
+                 bg=COLOR_BG_SECONDARY, fg=COLOR_ACCENT,
+                 font=("Microsoft YaHei UI", 10, "bold"),
                  anchor="e"
                  ).pack(side="right")
 
-        # 活动提醒行
-        act_row = tk.Frame(health_card, bg=COLOR_BG_SECONDARY)
-        act_row.pack(fill="x", pady=3)
+        # 第三行：活动提醒
+        act_row = tk.Frame(overview, bg=COLOR_BG_SECONDARY)
+        act_row.pack(fill="x", pady=1)
         self._activity_enabled_var = tk.BooleanVar(
             value=bool(self._settings.get("activity_reminder_enabled", False)))
-        ttk.Checkbutton(
+        tk.Checkbutton(
             act_row,
-            text="活动提醒",
+            text="🚶 活动",
             variable=self._activity_enabled_var,
-            style="Light.TCheckbutton",
+            bg=COLOR_BG_SECONDARY, fg=COLOR_TEXT,
+            selectcolor="#ffffff",
+            activebackground=COLOR_BG_SECONDARY,
+            activeforeground=COLOR_TEXT,
+            font=("Microsoft YaHei UI", 10),
+            bd=0, highlightthickness=0, cursor="hand2",
             command=self._on_activity_toggled,
         ).pack(side="left")
-        tk.Label(act_row, text="间隔",
+        tk.Label(act_row, text="每",
                  bg=COLOR_BG_SECONDARY, fg=COLOR_TEXT_SECONDARY,
                  font=("Microsoft YaHei UI", 9)
-                 ).pack(side="left", padx=(16, 0))
+                 ).pack(side="left", padx=(14, 2))
         self._activity_interval_var = tk.IntVar(
             value=int(self._settings.get("activity_interval_minutes", 90)))
         self._activity_spin = ttk.Spinbox(
             act_row, from_=10, to=480,
-            textvariable=self._activity_interval_var, width=5,
+            textvariable=self._activity_interval_var, width=4,
             command=self._on_health_interval_changed)
-        self._activity_spin.pack(side="left", padx=2)
+        self._activity_spin.pack(side="left")
         self._activity_spin.bind("<FocusOut>", lambda e: self._on_health_interval_changed())
         self._activity_spin.bind("<Return>", lambda e: self._on_health_interval_changed())
         tk.Label(act_row, text="分钟",
                  bg=COLOR_BG_SECONDARY, fg=COLOR_TEXT_MUTED,
                  font=("Microsoft YaHei UI", 9)
-                 ).pack(side="left", padx=2)
+                 ).pack(side="left", padx=(2, 0))
 
         self._activity_next_var = tk.StringVar(value="")
         tk.Label(act_row, textvariable=self._activity_next_var,
-                 bg=COLOR_BG_SECONDARY, fg="#9ece6a",
-                 font=("Microsoft YaHei UI", 11, "bold"),
+                 bg=COLOR_BG_SECONDARY, fg=COLOR_SUCCESS,
+                 font=("Microsoft YaHei UI", 10, "bold"),
                  anchor="e"
                  ).pack(side="right")
 
         # 列表区
-        list_frame = tk.Frame(self, bg=COLOR_BG, padx=12, pady=8)
-        list_frame.pack(fill="both", expand=True)
+        list_frame = tk.Frame(self, bg=COLOR_BG, padx=10, pady=0)
+        list_frame.pack(fill="both", expand=True, pady=(0, 6))
 
         list_header = tk.Frame(list_frame, bg=COLOR_BG)
-        list_header.pack(fill="x", pady=(0, 6))
+        list_header.pack(fill="x", pady=(0, 4))
         tk.Label(list_header, text="提醒列表", bg=COLOR_BG, fg=COLOR_ACCENT,
-                 font=("Microsoft YaHei UI", 12, "bold")).pack(side="left")
+                 font=("Microsoft YaHei UI", 11, "bold")).pack(side="left")
 
         columns = ("status", "title", "remind_at", "advance", "repeat", "description")
         self._tree = ttk.Treeview(
@@ -1169,7 +1247,7 @@ class MainWindow(tk.Tk):
         self._status_var = tk.StringVar(value="")
         status_bar = tk.Label(self, textvariable=self._status_var, anchor="w",
                               bg=COLOR_BG_TERTIARY, fg=COLOR_TEXT_SECONDARY,
-                              font=("Microsoft YaHei UI", 9), padx=12, pady=4)
+                              font=("Microsoft YaHei UI", 9), padx=10, pady=3)
         status_bar.pack(fill="x", side="bottom")
 
     # ---------- 对外 API ----------
@@ -1254,7 +1332,8 @@ class MainWindow(tk.Tk):
 
         # 只展示普通提醒（用户手动添加的重要事项），健康提醒不进入列表
         normal_events = [e for e in self._events if e.category == CATEGORY_NORMAL]
-        sorted_events = sorted(normal_events, key=lambda e: e.remind_at)
+        # 倒序：提醒时间晚的（新的）排前面，旧的慢慢挤下去
+        sorted_events = sorted(normal_events, key=lambda e: e.remind_at, reverse=True)
         for ev in sorted_events:
             tag = "active" if ev.status == STATUS_ACTIVE else "done"
             self._tree.insert(
@@ -1370,11 +1449,43 @@ class MainWindow(tk.Tk):
         if self._on_open_stopwatch:
             self._on_open_stopwatch()
 
+    def _open_ankle(self):
+        """打开踝泵节律操窗口。"""
+        self.show_window()
+        if self._on_open_ankle:
+            self._on_open_ankle()
+
+    def _open_kegel(self):
+        """打开提肛训练窗口。"""
+        self.show_window()
+        if self._on_open_kegel:
+            self._on_open_kegel()
+
+    def _open_eye(self):
+        """打开眼球追随操窗口。"""
+        self.show_window()
+        if self._on_open_eye:
+            self._on_open_eye()
+
     def _on_settings_saved(self, settings: dict, autostart: bool):
         self._settings = dict(settings)
         self._on_settings_changed(settings, autostart)
 
     # ---------- 退出 ----------
     def _request_quit(self):
-        if messagebox.askyesno("确认", "确定要退出重要事项提醒系统吗？"):
+        # 先确保主窗口可见，密码框才有可靠的父窗口（否则可能弹在后台）
+        self.show_window()
+        # 要求输入密码才能退出，防止误触关闭
+        from tkinter import simpledialog
+        pwd = simpledialog.askstring(
+            "退出验证",
+            "请输入退出密码：",
+            show="*",
+            parent=self,
+        )
+        if pwd is None:
+            return  # 用户点取消
+        if pwd == "666":
             self._on_quit_request()
+        else:
+            messagebox.showerror("密码错误", "密码不正确，已取消退出。")

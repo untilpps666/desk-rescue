@@ -9,8 +9,7 @@ import sys
 # 让脚本可以找到上层模块
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from PIL import Image  # noqa: E402
-from tray import TrayIcon  # noqa: E402
+from tray import ICON_SIZES, TrayIcon  # noqa: E402
 
 
 def main():
@@ -19,16 +18,17 @@ def main():
     os.makedirs(assets_dir, exist_ok=True)
     out_path = os.path.join(assets_dir, "icon.ico")
 
-    # 生成多种尺寸合成 ICO
-    sizes = [16, 24, 32, 48, 64, 128, 256]
-    images = [TrayIcon.get_icon_image(s) for s in sizes]
-    images[0].save(
+    sizes = list(ICON_SIZES)
+    images = {s: TrayIcon.get_icon_image(s) for s in sizes}
+
+    # 以最大尺寸为基准保存，否则 PIL 会跳过所有比基准大的尺寸
+    images[max(sizes)].save(
         out_path,
         format="ICO",
         sizes=[(s, s) for s in sizes],
-        append_images=images[1:],
+        append_images=[images[s] for s in sizes if s != max(sizes)],
     )
-    print(f"图标已生成：{out_path}")
+    print(f"图标已生成：{out_path}（{len(sizes)} 个尺寸）")
 
 
 if __name__ == "__main__":
