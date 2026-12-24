@@ -13,6 +13,10 @@
   <img alt="license" src="https://img.shields.io/badge/license-MIT-2fa76b">
 </p>
 
+<p align="center">
+  <a href="../../releases/latest"><b>⬇ 下载最新版（免安装单文件 exe）</b></a>
+</p>
+
 ---
 
 ## 这是什么
@@ -66,7 +70,7 @@
 
 ### 方式一：直接下载运行（推荐）
 
-1. 打开 [Releases](../../releases) 页面，下载最新版的 `重要事项提醒系统.exe`
+1. 打开 [Releases](../../releases) 页面，下载最新版的 `ImportantReminder-v1.0.0.exe`
 2. 双击运行，程序会常驻系统托盘（首次运行可能被 Windows Defender 询问，选择允许即可）
 3. 右键托盘图标 → 「打开」即可看到主界面
 
